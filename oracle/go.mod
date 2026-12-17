@@ -3,8 +3,8 @@ module github.com/dhjohan/EnvDrift/oracle
 go 1.26.11
 
 require (
-	github.com/compose-spec/compose-go/v2 v2.17.0
-	github.com/docker/cli v29.10.1+incompatible
+	github.com/compose-spec/compose-go/v2 v2.18.0
+	github.com/docker/cli v29.10.2+incompatible
 )
 
 require (
