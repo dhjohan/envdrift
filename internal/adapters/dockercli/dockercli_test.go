@@ -130,6 +130,15 @@ func TestRunDiagnosticHasNoControlCharacters(t *testing.T) {
 	}
 }
 
+func TestDecodeLinesSkipsLineWithoutSeparator(t *testing.T) {
+	got := decodeLines([]string{"A=1", "NO_SEPARATOR", "B="})
+
+	assertValues(t, got, map[string]core.Value{
+		"A": {State: core.StateString, Value: "1"},
+		"B": {State: core.StateEmpty, Value: ""},
+	})
+}
+
 func assertValues(t *testing.T, got map[string]core.Value, want map[string]core.Value) {
 	t.Helper()
 

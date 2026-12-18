@@ -1,0 +1,160 @@
+{"name": "quote-000", "content_b64": "QT0iXFwi", "accepted": true, "values": {"A": {"state": "string", "value": "\\\\"}}}
+{"name": "quote-001", "content_b64": "QT0iXHJcXCI=", "accepted": true, "values": {"A": {"state": "string", "value": "\r\\\\"}}}
+{"name": "quote-002", "content_b64": "QT0iDVxcIg==", "accepted": true, "values": {"A": {"state": "string", "value": "\n\\\\"}}}
+{"name": "quote-003", "content_b64": "RD0iXFwi4oCoYg==", "accepted": true, "values": {"D": {"state": "string", "value": "\\\\"}}}
+{"name": "quote-004", "content_b64": "QT0ieFxcIg==", "accepted": true, "values": {"A": {"state": "string", "value": "x\\\\"}}}
+{"name": "quote-005", "content_b64": "QT0ieFwieSI=", "accepted": true, "values": {"A": {"state": "string", "value": "x\\\"y"}}}
+{"name": "quote-006", "content_b64": "QT0iXCJ4Ig==", "accepted": true, "values": {"A": {"state": "string", "value": "\\\"x"}}}
+{"name": "quote-007", "content_b64": "QT0iXFxcIiI=", "accepted": true, "values": {"A": {"state": "string", "value": "\\\\\\\""}}}
+{"name": "quote-008", "content_b64": "QT0iXCJcIiI=", "accepted": true, "values": {"A": {"state": "string", "value": "\\\"\\\""}}}
+{"name": "quote-009", "content_b64": "QT0neFxcJw==", "accepted": true, "values": {"A": {"state": "string", "value": "x\\\\"}}}
+{"name": "quote-010", "content_b64": "QT0neFwneSc=", "accepted": true, "values": {"A": {"state": "string", "value": "x\\'y"}}}
+{"name": "quote-011", "content_b64": "QT0nXCd4Jw==", "accepted": true, "values": {"A": {"state": "string", "value": "\\'x"}}}
+{"name": "quote-012", "content_b64": "QT1geFxcYA==", "accepted": true, "values": {"A": {"state": "string", "value": "x\\\\"}}}
+{"name": "quote-013", "content_b64": "QT1geFxgeWA=", "accepted": true, "values": {"A": {"state": "string", "value": "x\\`y"}}}
+{"name": "quote-014", "content_b64": "QT1gXGB4YA==", "accepted": true, "values": {"A": {"state": "string", "value": "\\`x"}}}
+{"name": "quote-015", "content_b64": "QT0iYVwiICMgYyIgZAo=", "accepted": true, "values": {"A": {"state": "string", "value": "a\\"}}}
+{"name": "quote-016", "content_b64": "QT0iYVwiYiIgYwo=", "accepted": true, "values": {"A": {"state": "string", "value": "\"a\\\"b\" c"}}}
+{"name": "quote-017", "content_b64": "QT0iYVwiYiIgIyBjCg==", "accepted": true, "values": {"A": {"state": "string", "value": "a\\\"b"}}}
+{"name": "quote-018", "content_b64": "QT0nYVwnYicg4oCpYwo=", "accepted": true, "values": {"A": {"state": "string", "value": "a\\'b"}}}
+{"name": "quote-019", "content_b64": "QT0ibGluZVxuXCIiIEQ9ImFcXCJiIgo=", "accepted": true, "values": {"A": {"state": "string", "value": "line\n\\\"\" D=\"a\\\\\"b"}}}
+{"name": "quote-020", "content_b64": "ZXhwb3J0IEE9InhcXCIK", "accepted": true, "values": {"A": {"state": "string", "value": "x\\\\"}}}
+{"name": "quote-021", "content_b64": "QSA9ICJ4XFwiIApCPTIK", "accepted": true, "values": {"A": {"state": "string", "value": "x\\\\"}, "B": {"state": "string", "value": "2"}}}
+{"name": "quote-022", "content_b64": "QT0ieFxcIiANCkI9Mg0K", "accepted": true, "values": {"A": {"state": "string", "value": "x\\\\"}, "B": {"state": "string", "value": "2"}}}
+{"name": "quote-023", "content_b64": "QT0ieFxcIiANQj0yDQ==", "accepted": true, "values": {"A": {"state": "string", "value": "x\\\\"}, "B": {"state": "string", "value": "2"}}}
+{"name": "quote-024", "content_b64": "QT0iXCIiCg==", "accepted": true, "values": {"A": {"state": "string", "value": "\\\""}}}
+{"name": "quote-025", "content_b64": "QT0iXFwiCg==", "accepted": true, "values": {"A": {"state": "string", "value": "\\\\"}}}
+{"name": "quote-026", "content_b64": "QT0iXFxcIiAiCg==", "accepted": true, "values": {"A": {"state": "string", "value": "\\\\\\\" "}}}
+{"name": "quote-027", "content_b64": "QT0iYVwiYlwiYyIgIyB0cmFpbGluZwo=", "accepted": true, "values": {"A": {"state": "string", "value": "a\\\"b\\\"c"}}}
+{"name": "quote-028", "content_b64": "QT0iYVwiYiIgagpDPSJ4XFwiCg==", "accepted": true, "values": {"A": {"state": "string", "value": "\"a\\\"b\" j"}, "C": {"state": "string", "value": "x\\\\"}}}
+{"name": "quote-029", "content_b64": "QT0iYWJjIuKAqSJkZWYi", "accepted": true, "values": {"A": {"state": "string", "value": "abc"}}}
+{"name": "quote-030", "content_b64": "QT0i4oCoIlwi", "accepted": true, "values": {"A": {"state": "string", "value": " \"\\"}}}
+{"name": "quote-031", "content_b64": "QT0nYVwnYlwnI2MnCg==", "accepted": true, "values": {"A": {"state": "string", "value": "a\\'b\\'#c"}}}
+{"name": "quote-032", "content_b64": "QT0nZW5kXCcK", "accepted": true, "values": {"A": {"state": "string", "value": "end\\"}}}
+{"name": "quote-033", "content_b64": "QT1gYmFja1xgdGlja2AK", "accepted": true, "values": {"A": {"state": "string", "value": "back\\`tick"}}}
+{"name": "quote-034", "content_b64": "QT0idW50ZXJtaW5hdGVkXCIK", "accepted": true, "values": {"A": {"state": "string", "value": "unterminated\\"}}}
+{"name": "quote-035", "content_b64": "QT0iXFwiICMgY29tbWVudApCPXgK", "accepted": true, "values": {"A": {"state": "string", "value": "\\\\"}, "B": {"state": "string", "value": "x"}}}
+{"name": "quote-036", "content_b64": "QT0iXCIK", "accepted": true, "values": {"A": {"state": "string", "value": "\\"}}}
+{"name": "quote-037", "content_b64": "QT0iXCJcIgo=", "accepted": true, "values": {"A": {"state": "string", "value": "\\\"\\"}}}
+{"name": "quote-038", "content_b64": "QT0ieFxcInkiego=", "accepted": true, "values": {"A": {"state": "string", "value": "\"x\\\\\"y\"z"}}}
+{"name": "quote-039", "content_b64": "QT1cIlwiego=", "accepted": true, "values": {"A": {"state": "string", "value": "\\\"\\\"z"}}}
+{"name": "fuzz-000", "content_b64": "QT0wICMgdHJhaWxpbmcK", "accepted": true, "values": {"A": {"state": "string", "value": "0"}}}
+{"name": "fuzz-001", "content_b64": "QT0NYWFCICAiJ2Ei", "accepted": true, "values": {"A": {"state": "empty", "value": ""}}}
+{"name": "fuzz-002", "content_b64": "Sz09ICMgdHJhaWxpbmcK", "accepted": true, "values": {"K": {"state": "string", "value": "="}}}
+{"name": "fuzz-003", "content_b64": "ZXhwb3J0IEs9Qg0=", "accepted": true, "values": {"K": {"state": "string", "value": "B"}}}
+{"name": "fuzz-004", "content_b64": "S0VZPUINQiIjYCcKJw==", "accepted": true, "values": {"KEY": {"state": "string", "value": "B"}}}
+{"name": "fuzz-005", "content_b64": "QT1CDSNc", "accepted": true, "values": {"A": {"state": "string", "value": "B"}}}
+{"name": "fuzz-006", "content_b64": "Sz1gYEInYD0iMCA9XA0=", "accepted": true, "values": {"K": {"state": "string", "value": "``B'`=\"0 =\\"}}}
+{"name": "fuzz-007", "content_b64": "Sz0gSz14Cg==", "accepted": true, "values": {"K": {"state": "string", "value": "K=x"}}}
+{"name": "fuzz-008", "content_b64": "Qj1cDWBcPSM9IDAiIg==", "accepted": true, "values": {"B": {"state": "string", "value": "\\"}}}
+{"name": "fuzz-009", "content_b64": "Qj0iXEIgIyB0cmFpbGluZwo=", "accepted": true, "values": {"B": {"state": "string", "value": "\"\\B"}}}
+{"name": "fuzz-010", "content_b64": "S0VZPUINDSdcIiMiYWA=", "accepted": true, "values": {"KEY": {"state": "string", "value": "B"}}}
+{"name": "fuzz-011", "content_b64": "Sz0jDQ==", "accepted": true, "values": {"K": {"state": "empty", "value": ""}}}
+{"name": "fuzz-012", "content_b64": "Qj1CYCNgIicgPQo=", "accepted": true, "values": {"B": {"state": "string", "value": "B`"}}}
+{"name": "fuzz-013", "content_b64": "QT0KXGFCCiMgYSAnDQo=", "accepted": true, "values": {"A": {"state": "empty", "value": ""}}}
+{"name": "fuzz-014", "content_b64": "Qj1gXCI=", "accepted": true, "values": {"B": {"state": "string", "value": "`\\\""}}}
+{"name": "fuzz-015", "content_b64": "Qj0jDWBgClwiXEIgIEI=", "accepted": true, "values": {"B": {"state": "empty", "value": ""}}}
+{"name": "fuzz-016", "content_b64": "QT1gYSBCYQpCIiAjYFw=", "accepted": true, "values": {"A": {"state": "string", "value": "`a Ba"}}}
+{"name": "fuzz-017", "content_b64": "S0VZPSBCQmANCg0gIyB0cmFpbGluZwo=", "accepted": true, "values": {"KEY": {"state": "string", "value": "BB`"}}}
+{"name": "fuzz-018", "content_b64": "QT0NICMgdHJhaWxpbmcK", "accepted": true, "values": {"A": {"state": "empty", "value": ""}}}
+{"name": "fuzz-019", "content_b64": "S0VZPQ09IyAjIHRyYWlsaW5nCg==", "accepted": true, "values": {"KEY": {"state": "empty", "value": ""}}}
+{"name": "fuzz-020", "content_b64": "QT1g", "accepted": true, "values": {"A": {"state": "string", "value": "`"}}}
+{"name": "fuzz-021", "content_b64": "Qj0NXFwgIyB0cmFpbGluZwo=", "accepted": true, "values": {"B": {"state": "empty", "value": ""}}}
+{"name": "fuzz-022", "content_b64": "S0VZPVwjDTAw", "accepted": true, "values": {"KEY": {"state": "string", "value": "\\"}}}
+{"name": "fuzz-023", "content_b64": "ZXhwb3J0IEs9YScwIiAjIHRyYWlsaW5nCg==", "accepted": true, "values": {"K": {"state": "string", "value": "a'0\""}}}
+{"name": "fuzz-024", "content_b64": "ZXhwb3J0IEI9IiAjIHRyYWlsaW5nCg==", "accepted": true, "values": {"B": {"state": "string", "value": "\""}}}
+{"name": "fuzz-025", "content_b64": "S0VZPScgCg==", "accepted": true, "values": {"KEY": {"state": "string", "value": "'"}}}
+{"name": "fuzz-026", "content_b64": "Sz0gYDAKIA==", "accepted": true, "values": {"K": {"state": "string", "value": "`0"}}}
+{"name": "fuzz-027", "content_b64": "QT1cICMgdHJhaWxpbmcK", "accepted": true, "values": {"A": {"state": "string", "value": "\\"}}}
+{"name": "fuzz-028", "content_b64": "Sz0KQiA=", "accepted": true, "values": {"K": {"state": "empty", "value": ""}}}
+{"name": "fuzz-029", "content_b64": "QT0iI2BCPSNCQjAiPQ==", "accepted": true, "values": {"A": {"state": "string", "value": "\""}}}
+{"name": "fuzz-030", "content_b64": "Sz1cI2FCYA0jYWENCiAjIHRyYWlsaW5nCg==", "accepted": true, "values": {"K": {"state": "string", "value": "\\"}}}
+{"name": "fuzz-031", "content_b64": "S0VZPWFCQjA9ImEKJyAjIHRyYWlsaW5nCg==", "accepted": true, "values": {"KEY": {"state": "string", "value": "aBB0=\"a"}}}
+{"name": "fuzz-032", "content_b64": "QT0gYCBgQgo=", "accepted": true, "values": {"A": {"state": "string", "value": "` `B"}}}
+{"name": "fuzz-033", "content_b64": "Qj09PQ1h", "accepted": true, "values": {"B": {"state": "string", "value": "=="}}}
+{"name": "fuzz-034", "content_b64": "Qj09MEINYQ0K", "accepted": true, "values": {"B": {"state": "string", "value": "=0B"}}}
+{"name": "fuzz-035", "content_b64": "Qj1hYCAN", "accepted": true, "values": {"B": {"state": "string", "value": "a`"}}}
+{"name": "fuzz-036", "content_b64": "S0VZPSIKYUIjPScjYUIn", "accepted": true, "values": {"KEY": {"state": "string", "value": "\""}}}
+{"name": "fuzz-037", "content_b64": "QT0nICNhMA1h", "accepted": true, "values": {"A": {"state": "string", "value": "'"}}}
+{"name": "fuzz-038", "content_b64": "Qj0NQmAKJwoNCg==", "accepted": true, "values": {"B": {"state": "empty", "value": ""}}}
+{"name": "fuzz-039", "content_b64": "Sz0wIyI9IA1g", "accepted": true, "values": {"K": {"state": "string", "value": "0"}}}
+{"name": "fuzz-040", "content_b64": "Sz0iYSMjIA0n", "accepted": true, "values": {"K": {"state": "string", "value": "\"a"}}}
+{"name": "fuzz-041", "content_b64": "S0VZPT1gQiMiYGAnCkIgYCAjIHRyYWlsaW5nCktFWT14Cg==", "accepted": true, "values": {"KEY": {"state": "string", "value": "x"}}}
+{"name": "fuzz-042", "content_b64": "QT0NYCcgMDANXCAjIHRyYWlsaW5nCg==", "accepted": true, "values": {"A": {"state": "empty", "value": ""}}}
+{"name": "fuzz-043", "content_b64": "QT0gPTAiXGEi", "accepted": true, "values": {"A": {"state": "string", "value": "=0\"\\a\""}}}
+{"name": "fuzz-044", "content_b64": "Sz0nMCINIlw9MA==", "accepted": true, "values": {"K": {"state": "string", "value": "'0\""}}}
+{"name": "fuzz-045", "content_b64": "Sz1cYCAjXEIwIyBCPXgK", "accepted": true, "values": {"K": {"state": "string", "value": "\\`"}}}
+{"name": "fuzz-046", "content_b64": "S0VZPT0wIEINDQoiXA1hIA==", "accepted": true, "values": {"KEY": {"state": "string", "value": "=0 B"}}}
+{"name": "fuzz-047", "content_b64": "QT0NXGEKIw0NIjAw", "accepted": true, "values": {"A": {"state": "empty", "value": ""}}}
+{"name": "fuzz-048", "content_b64": "S0VZPWENCmBgDTA9", "accepted": true, "values": {"0": {"state": "empty", "value": ""}, "KEY": {"state": "string", "value": "a"}}}
+{"name": "fuzz-049", "content_b64": "S0VZPSdgYUJgDT1cPWE=", "accepted": true, "values": {"KEY": {"state": "string", "value": "'`aB`"}}}
+{"name": "fuzz-050", "content_b64": "S0VZPQ0jQlxhDQpBPXgK", "accepted": true, "values": {"KEY": {"state": "empty", "value": ""}, "A": {"state": "string", "value": "x"}}}
+{"name": "fuzz-051", "content_b64": "QT0gYSc9ICMgdHJhaWxpbmcK", "accepted": true, "values": {"A": {"state": "string", "value": "a'="}}}
+{"name": "fuzz-052", "content_b64": "ZXhwb3J0IEtFWT0jCj0nJzAwQj0jQic=", "accepted": true, "values": {"KEY": {"state": "empty", "value": ""}}}
+{"name": "fuzz-053", "content_b64": "S0VZPSBCJzBgIEIwI2AnQiAjIHRyYWlsaW5nCg==", "accepted": true, "values": {"KEY": {"state": "string", "value": "B'0` B0"}}}
+{"name": "fuzz-054", "content_b64": "Sz0iYEs9eAo=", "accepted": true, "values": {"K": {"state": "string", "value": "\"`K=x"}}}
+{"name": "fuzz-055", "content_b64": "S0VZPT0NPTAiYCMnIlxcDQ==", "accepted": true, "values": {"KEY": {"state": "string", "value": "="}}}
+{"name": "fuzz-056", "content_b64": "QT1cIFwnJw==", "accepted": true, "values": {"A": {"state": "string", "value": "\\ \\''"}}}
+{"name": "fuzz-057", "content_b64": "S0VZPQojCiNCPXgK", "accepted": true, "values": {"KEY": {"state": "empty", "value": ""}}}
+{"name": "fuzz-058", "content_b64": "QT0wDVwi", "accepted": true, "values": {"A": {"state": "string", "value": "0"}}}
+{"name": "fuzz-059", "content_b64": "QT0jIA==", "accepted": true, "values": {"A": {"state": "empty", "value": ""}}}
+{"name": "fuzz-060", "content_b64": "Sz0wIgoKMFwjICMgdHJhaWxpbmcKQj14Cg==", "accepted": true, "values": {"K": {"state": "string", "value": "0\""}, "B": {"state": "string", "value": "x"}}}
+{"name": "fuzz-061", "content_b64": "Qj0wXCMw", "accepted": true, "values": {"B": {"state": "string", "value": "0\\"}}}
+{"name": "fuzz-062", "content_b64": "Qj0gCj0jYQo=", "accepted": true, "values": {"B": {"state": "empty", "value": ""}}}
+{"name": "fuzz-063", "content_b64": "Qj1cQmEnI1xcXAo9YSAjIHRyYWlsaW5nCktFWT14Cg==", "accepted": true, "values": {"B": {"state": "string", "value": "\\Ba'"}, "KEY": {"state": "string", "value": "x"}}}
+{"name": "fuzz-064", "content_b64": "QT1gYGE9PScjQiBC", "accepted": true, "values": {"A": {"state": "string", "value": "``a=='"}}}
+{"name": "fuzz-065", "content_b64": "S0VZPVwjJw0jJydh", "accepted": true, "values": {"KEY": {"state": "string", "value": "\\"}}}
+{"name": "fuzz-066", "content_b64": "Qj1gQj0gPQ0K", "accepted": true, "values": {"B": {"state": "string", "value": "`B= ="}}}
+{"name": "fuzz-067", "content_b64": "Sz0gDQogIyB0cmFpbGluZwo=", "accepted": true, "values": {"K": {"state": "empty", "value": ""}}}
+{"name": "fuzz-068", "content_b64": "ZXhwb3J0IEs9J2AgDUIiIGA9Iz0NCg==", "accepted": true, "values": {"K": {"state": "string", "value": "'`"}}}
+{"name": "fuzz-069", "content_b64": "Sz1CXDAjMA0jIg==", "accepted": true, "values": {"K": {"state": "string", "value": "B\\0"}}}
+{"name": "fuzz-070", "content_b64": "Sz0jYUIgYCcnYWAjICMgdHJhaWxpbmcK", "accepted": true, "values": {"K": {"state": "empty", "value": ""}}}
+{"name": "fuzz-071", "content_b64": "S0VZPT0nDWBc", "accepted": true, "values": {"KEY": {"state": "string", "value": "='"}}}
+{"name": "fuzz-072", "content_b64": "QT0KDTA=", "accepted": true, "values": {"A": {"state": "empty", "value": ""}}}
+{"name": "fuzz-073", "content_b64": "QT1CCiMKQg0iYQ==", "accepted": true, "values": {"A": {"state": "string", "value": "B"}}}
+{"name": "fuzz-074", "content_b64": "Sz1cYFxhICMiPSNcICMgdHJhaWxpbmcK", "accepted": true, "values": {"K": {"state": "string", "value": "\\`\\a"}}}
+{"name": "fuzz-075", "content_b64": "Qj09IyJhIg1CIEJcQmA=", "accepted": true, "values": {"B": {"state": "string", "value": "="}}}
+{"name": "fuzz-076", "content_b64": "Sz1cXCBcIj0NQT14Cg==", "accepted": true, "values": {"K": {"state": "string", "value": "\\\\ \\\"="}, "A": {"state": "string", "value": "x"}}}
+{"name": "fuzz-077", "content_b64": "Sz0KIiNhIzAj", "accepted": true, "values": {"K": {"state": "empty", "value": ""}}}
+{"name": "fuzz-078", "content_b64": "S0VZPVwKCiIiDVwKIA0K", "accepted": true, "values": {"KEY": {"state": "string", "value": "\\"}}}
+{"name": "fuzz-079", "content_b64": "QT0wXDANDWAgIyB0cmFpbGluZwo=", "accepted": true, "values": {"A": {"state": "string", "value": "0\\0"}}}
+{"name": "fuzz-080", "content_b64": "ZXhwb3J0IEI9JwpCXEIiXGEwSz14Cg==", "accepted": true, "values": {"B": {"state": "string", "value": "'"}}}
+{"name": "fuzz-081", "content_b64": "Sz0wDWBCCmAiDQpgQT14Cg==", "accepted": true, "values": {"K": {"state": "string", "value": "0"}}}
+{"name": "fuzz-082", "content_b64": "Qj1gIyAwQg1CYDBCXAogIyB0cmFpbGluZwo=", "accepted": true, "values": {"B": {"state": "string", "value": "`"}}}
+{"name": "fuzz-083", "content_b64": "Sz0KDT0gIg0gIyB0cmFpbGluZwpLRVk9eAo=", "accepted": true, "values": {"K": {"state": "empty", "value": ""}, "KEY": {"state": "string", "value": "x"}}}
+{"name": "fuzz-084", "content_b64": "Qj0nPSBcYCNcIw==", "accepted": true, "values": {"B": {"state": "string", "value": "'= \\`"}}}
+{"name": "fuzz-085", "content_b64": "Qj1cCg0K", "accepted": true, "values": {"B": {"state": "string", "value": "\\"}}}
+{"name": "fuzz-086", "content_b64": "Sz0NXEIg", "accepted": true, "values": {"K": {"state": "empty", "value": ""}}}
+{"name": "fuzz-087", "content_b64": "QT0NI2EnYDBhJzBcIw0K", "accepted": true, "values": {"A": {"state": "empty", "value": ""}}}
+{"name": "fuzz-088", "content_b64": "ZXhwb3J0IEs9MGBgPWBCYGBhI1wgIyB0cmFpbGluZwo=", "accepted": true, "values": {"K": {"state": "string", "value": "0``=`B``a"}}}
+{"name": "fuzz-089", "content_b64": "Sz0NPSA9IgoiIiM9I1wNCg==", "accepted": true, "values": {"K": {"state": "empty", "value": ""}}}
+{"name": "fuzz-090", "content_b64": "QT0gYDA=", "accepted": true, "values": {"A": {"state": "string", "value": "`0"}}}
+{"name": "fuzz-091", "content_b64": "QT1hIyJCXApgDQo=", "accepted": true, "values": {"A": {"state": "string", "value": "a"}}}
+{"name": "fuzz-092", "content_b64": "QT0gXGEnIgonIGBCYA==", "accepted": true, "values": {"A": {"state": "string", "value": "\\a'\""}}}
+{"name": "fuzz-093", "content_b64": "Qj1hICMgdHJhaWxpbmcK", "accepted": true, "values": {"B": {"state": "string", "value": "a"}}}
+{"name": "fuzz-094", "content_b64": "Qj1cCmAwMCIN", "accepted": true, "values": {"B": {"state": "string", "value": "\\"}}}
+{"name": "fuzz-095", "content_b64": "ZXhwb3J0IEtFWT0NI2EwCiBcXCAK", "accepted": true, "values": {"KEY": {"state": "empty", "value": ""}}}
+{"name": "fuzz-096", "content_b64": "Sz0N", "accepted": true, "values": {"K": {"state": "empty", "value": ""}}}
+{"name": "fuzz-097", "content_b64": "ZXhwb3J0IEE9IGBgJ2FhCiA9JyA=", "accepted": true, "values": {"A": {"state": "string", "value": "``'aa"}}}
+{"name": "fuzz-098", "content_b64": "Qj09J2EjPT0gIyB0cmFpbGluZwo=", "accepted": true, "values": {"B": {"state": "string", "value": "='a"}}}
+{"name": "fuzz-099", "content_b64": "Qj0KDQogIyB0cmFpbGluZwo=", "accepted": true, "values": {"B": {"state": "empty", "value": ""}}}
+{"name": "fuzz-100", "content_b64": "Qj0NIkIwQlxcCiInQlwgIyB0cmFpbGluZwo=", "accepted": true, "values": {"B": {"state": "empty", "value": ""}}}
+{"name": "fuzz-101", "content_b64": "Sz1gYWFcDQ1gQiAjIHRyYWlsaW5nCkI9eAo=", "accepted": true, "values": {"K": {"state": "string", "value": "`aa\\"}, "B": {"state": "string", "value": "x"}}}
+{"name": "fuzz-102", "content_b64": "QT0jJ2A=", "accepted": true, "values": {"A": {"state": "empty", "value": ""}}}
+{"name": "fuzz-103", "content_b64": "Sz0iJw1CMEJgYA==", "accepted": true, "values": {"K": {"state": "string", "value": "\"'"}}}
+{"name": "fuzz-104", "content_b64": "Qj0KXA0NMEIK", "accepted": true, "values": {"B": {"state": "empty", "value": ""}}}
+{"name": "fuzz-105", "content_b64": "ZXhwb3J0IEtFWT1CQkE9eAo=", "accepted": true, "values": {"KEY": {"state": "string", "value": "BBA=x"}}}
+{"name": "fuzz-106", "content_b64": "ZXhwb3J0IEs9Qg0KYA0wYSMnIwogIyB0cmFpbGluZwo=", "accepted": true, "values": {"K": {"state": "string", "value": "B"}}}
+{"name": "fuzz-107", "content_b64": "QT0iCkIjJyA=", "accepted": true, "values": {"A": {"state": "string", "value": "\""}}}
+{"name": "fuzz-108", "content_b64": "ZXhwb3J0IEE9YDAjYT0jMCMKCg==", "accepted": true, "values": {"A": {"state": "string", "value": "`0"}}}
+{"name": "fuzz-109", "content_b64": "Qj1gYUIwIiANDVwKPQo=", "accepted": true, "values": {"B": {"state": "string", "value": "`aB0\""}}}
+{"name": "fuzz-110", "content_b64": "QT09J2E=", "accepted": true, "values": {"A": {"state": "string", "value": "='a"}}}
+{"name": "fuzz-111", "content_b64": "ZXhwb3J0IEtFWT0gIkIKDQ==", "accepted": true, "values": {"KEY": {"state": "string", "value": "\"B"}}}
+{"name": "fuzz-112", "content_b64": "Sz0gICMgdHJhaWxpbmcK", "accepted": true, "values": {"K": {"state": "empty", "value": ""}}}
+{"name": "fuzz-113", "content_b64": "ZXhwb3J0IEI9IyMKQj14Cg==", "accepted": true, "values": {"B": {"state": "string", "value": "x"}}}
+{"name": "fuzz-114", "content_b64": "ZXhwb3J0IEs9DTAK", "accepted": true, "values": {"K": {"state": "empty", "value": ""}}}
+{"name": "fuzz-115", "content_b64": "ZXhwb3J0IEtFWT1gDSNCDWEKPSdcMAo=", "accepted": true, "values": {"KEY": {"state": "string", "value": "`"}, "a": {"state": "string", "value": "'\\0"}}}
+{"name": "fuzz-116", "content_b64": "QT0jMAogCj1CICMgdHJhaWxpbmcK", "accepted": true, "values": {"A": {"state": "empty", "value": ""}}}
+{"name": "fuzz-117", "content_b64": "Sz1gPSBCPSMgPSc9YEI=", "accepted": true, "values": {"K": {"state": "string", "value": "`= B="}}}
+{"name": "fuzz-118", "content_b64": "S0VZPSdgYCcKYAo9XEJcQT14Cg==", "accepted": true, "values": {"KEY": {"state": "string", "value": "``"}}}
+{"name": "fuzz-119", "content_b64": "Sz1cYWEKI0JgQg==", "accepted": true, "values": {"K": {"state": "string", "value": "\\aa"}}}

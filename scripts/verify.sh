@@ -25,6 +25,7 @@ printf 'A=${VAR:-default}\n' > "$WORK/drift.env"
 printf '{"VAR":"base-var"}' > "$WORK/base.json"
 printf 'A=\377\n' > "$WORK/bad.env"
 printf 'A B=1\n' > "$WORK/rej.env"
+printf 'export A=1\n' > "$WORK/mixed.env"
 printf 'SECRET=${VAR:-s3cr3t-TOK}\n' > "$WORK/sec.env"
 printf '{"VAR":"baseval"}' > "$WORK/secbase.json"
 
@@ -59,6 +60,7 @@ probe "value drift exits 1"              1 "ENV_VALUE_DRIFT"  "" check "$WORK/dr
 probe "incomplete analysis exits 3"      3 "ENV_ANALYSIS_INCOMPLETE" "" check "$WORK/bad.env" --format json
 probe "config error exits 2"             2 "" "" check "$WORK/clean.env" --profiles docker-cli --max-bytes 0
 probe "universal rejection exits 4"      4 "" "" check "$WORK/rej.env" --profiles docker-cli,compose
+probe "universal rejection text shows diagnostics" 4 "diagnostics:" "" check "$WORK/rej.env" --profiles docker-cli,compose
 probe "all four profiles compare clean"  0 "" "" check "$WORK/clean.env" --profiles docker-cli,compose,node-dotenv,python-dotenv
 probe "redaction hides secret by default" 1 "string(len=" "s3cr3t-TOK" check "$WORK/sec.env" --base-env "$WORK/secbase.json" --profiles docker-cli,compose
 probe "show-values reveals secret"       1 "s3cr3t-TOK" "" check "$WORK/sec.env" --base-env "$WORK/secbase.json" --profiles docker-cli,compose --show-values
@@ -66,6 +68,9 @@ probe "help prints usage"                0 "Usage:" "" help
 probe "fail-on never exits 0 on drift"   0 "ENV_VALUE_DRIFT" "" check "$WORK/drift.env" --base-env "$WORK/base.json" --profiles docker-cli,compose --fail-on never
 probe "only-key filters findings"        0 "0 findings" "" check "$WORK/drift.env" --base-env "$WORK/base.json" --profiles docker-cli,compose --only-key ZZZ
 probe "ignore suppresses a finding"      0 "(ignored)" "" check "$WORK/drift.env" --base-env "$WORK/base.json" --profiles docker-cli,compose --ignore ENV_VALUE_DRIFT:A
+probe "ignore suppresses file-level finding with empty key" 0 "ENV_PARSE_ACCEPTANCE_DRIFT (ignored)" "" check "$WORK/mixed.env" --profiles docker-cli,compose --ignore ENV_PARSE_ACCEPTANCE_DRIFT:
+probe "ignore rejects a non-empty key for a file-level rule" 2 "invalid --ignore" "" check "$WORK/mixed.env" --profiles docker-cli,compose --ignore ENV_PARSE_ACCEPTANCE_DRIFT:FOO
+probe "out dash writes report to stdout"  0 '"schemaVersion":1' "" check "$WORK/clean.env" --profiles docker-cli,compose --format json --out -
 
 probe "realworld compose scenario surfaces acceptance drift" 1 "ENV_PARSE_ACCEPTANCE_DRIFT" "r3al-l00king-synth3tic" check "$RW/01-compose-export.env" --base-env "$RW/base-env.json"
 probe "realworld ci scenario surfaces interpolation drift"   1 "ENV_VALUE_DRIFT"            "db.internal"           check "$RW/02-ci-interpolation.env" --base-env "$RW/base-env.json"

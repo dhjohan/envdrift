@@ -202,6 +202,68 @@ func TestProtoIsNotAnOwnKey(t *testing.T) {
 	}
 }
 
+func TestQuotedBacktrackingMatchesUpstream(t *testing.T) {
+	cases := []struct {
+		name  string
+		input string
+		want  map[string]core.Value
+	}{
+		{
+			name:  "escaped quote at EOF closes after backtracking",
+			input: "A=\"\\\\\"\n",
+			want:  map[string]core.Value{"A": {State: core.StateString, Value: "\\\\"}},
+		},
+		{
+			name:  "backslash-r expands after backtracked close",
+			input: "A=\"\\r\\\\\"\n",
+			want:  map[string]core.Value{"A": {State: core.StateString, Value: "\r\\\\"}},
+		},
+		{
+			name:  "carriage return normalizes before backtracked close",
+			input: "A=\"\r\\\\\"\n",
+			want:  map[string]core.Value{"A": {State: core.StateString, Value: "\n\\\\"}},
+		},
+		{
+			name:  "unicode separator after backtracked close",
+			input: "D=\"\\\\\"\u2028b",
+			want:  map[string]core.Value{"D": {State: core.StateString, Value: "\\\\"}},
+		},
+		{
+			name:  "single quote backtracked close",
+			input: "A='x\\\\'\n",
+			want:  map[string]core.Value{"A": {State: core.StateString, Value: "x\\\\"}},
+		},
+		{
+			name:  "backtick backtracked close",
+			input: "A=`x\\\\`\n",
+			want:  map[string]core.Value{"A": {State: core.StateString, Value: "x\\\\"}},
+		},
+		{
+			name:  "escaped quote closes when trailing check backtracks",
+			input: "A=\"a\\\" # c\" d\n",
+			want:  map[string]core.Value{"A": {State: core.StateString, Value: "a\\"}},
+		},
+		{
+			name:  "unicode paragraph separator after single quote close",
+			input: "A='a\\'b' \u2029c\n",
+			want:  map[string]core.Value{"A": {State: core.StateString, Value: "a\\'b"}},
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			got := runParse(t, tc.input)
+			if len(got) != len(tc.want) {
+				t.Fatalf("keys = %v, want %v", got, tc.want)
+			}
+			for k, want := range tc.want {
+				if got[k] != want {
+					t.Fatalf("%s = %+v, want %+v", k, got[k], want)
+				}
+			}
+		})
+	}
+}
+
 type seededRecord struct {
 	Name     string                 `json:"name"`
 	Content  string                 `json:"content_b64"`
@@ -214,8 +276,8 @@ type seededValue struct {
 	Value *string `json:"value"`
 }
 
-func TestSeededDifferentialAgainstNodeOracle(t *testing.T) {
-	path := filepath.Join("..", "..", "..", "fixtures", "differential", "node-seeded.jsonl")
+func runSeededDifferential(t *testing.T, path string, wantRecords int) {
+	t.Helper()
 	data, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatalf("read seeded corpus: %v", err)
@@ -261,7 +323,17 @@ func TestSeededDifferentialAgainstNodeOracle(t *testing.T) {
 		})
 		records++
 	}
-	if records != 200 {
-		t.Fatalf("records = %d, want 200", records)
+	if records != wantRecords {
+		t.Fatalf("records = %d, want %d", records, wantRecords)
 	}
+}
+
+func TestSeededDifferentialAgainstNodeOracle(t *testing.T) {
+	path := filepath.Join("..", "..", "..", "fixtures", "differential", "node-seeded.jsonl")
+	runSeededDifferential(t, path, 200)
+}
+
+func TestQuoteBacktrackingDifferentialAgainstNodeOracle(t *testing.T) {
+	path := filepath.Join("..", "..", "..", "fixtures", "differential", "node-quote.jsonl")
+	runSeededDifferential(t, path, 160)
 }

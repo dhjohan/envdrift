@@ -24,7 +24,7 @@
       "properties": {
         "source": { "type": "string", "description": "Input file path as given on the command line, or \"-\" for stdin." },
         "digestSha256": { "type": "string", "pattern": "^$|^[0-9a-f]{64}$", "description": "SHA-256 of the exact input bytes; empty when analysis was incomplete before hashing (e.g. oversized input)." },
-        "sizeBytes": { "type": "integer", "minimum": 0 },
+        "sizeBytes": { "type": "integer", "minimum": 0, "description": "True size of a regular file input, or bytes read for stdin (for oversized stdin, at most max-bytes + 1)." },
         "encoding": { "enum": ["utf-8", "utf-8-bom", "unknown"], "description": "\"unknown\" when the input is not valid UTF-8 (incomplete analysis)." },
         "lineEnding": { "enum": ["lf", "crlf", "cr", "mixed"] }
       }
@@ -39,7 +39,7 @@
         "showValues": { "type": "boolean", "description": "True when --show-values was used; then findings may contain escaped concrete values." },
         "failOn": { "enum": ["drift", "never"] },
         "onlyKey": { "type": ["string", "null"] },
-        "ignore": { "type": "array", "items": { "type": "string", "pattern": "^ENV_[A-Z_]+:.+$" } },
+        "ignore": { "type": "array", "items": { "type": "string", "pattern": "^ENV_[A-Z_]+:.*$", "description": "RULE_ID:KEY. The CLI enforces empty KEY only for file-level rules (ENV_PARSE_ACCEPTANCE_DRIFT, ENV_ANALYSIS_INCOMPLETE) and non-empty KEY for key-level rules; the pattern stays permissive so the schema accepts reports from older tooling." } },
         "baseEnvProvided": { "type": "boolean" },
         "baseEnvKeyCount": { "type": "integer", "minimum": 0 }
       }

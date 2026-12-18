@@ -39,10 +39,10 @@ Usage:
 Flags for check:
   --profiles a,b,c     profiles to compare (default all four)
   --format text|json|sarif  report format (default text)
-  --out FILE           write the report to FILE instead of stdout
+  --out FILE           write the report to FILE instead of stdout (- for stdout)
   --base-env FILE      JSON object of string values used as the base environment
   --only-key KEY       report findings for one key only
-  --ignore RULE:KEY    suppress one finding (repeatable)
+  --ignore RULE:KEY    suppress one finding (repeatable; empty KEY for file findings)
   --show-values        include concrete values in the report (redaction off)
   --fail-on drift|never  exit 1 on drift (default drift)
   --pretty             pretty-print JSON
@@ -88,9 +88,16 @@ func runProfiles(stdout, stderr io.Writer) int {
 	}
 	for _, p := range m.Profiles {
 		fmt.Fprintf(stdout, "%-14s %-42s %-9s @ %s (%s)\n",
-			p.ID, p.Upstream.Repository, p.Upstream.Release, p.Upstream.Commit[:12], p.License.SPDX)
+			p.ID, p.Upstream.Repository, p.Upstream.Release, shortCommit(p.Upstream.Commit), p.License.SPDX)
 	}
 	return ExitOK
+}
+
+func shortCommit(commit string) string {
+	if len(commit) <= 12 {
+		return commit
+	}
+	return commit[:12]
 }
 
 func knownRule(rule string) bool {
@@ -99,6 +106,17 @@ func knownRule(rule string) bool {
 		return true
 	}
 	return false
+}
+
+func fileLevelRule(rule string) bool {
+	return rule == core.RuleParseAcceptanceDrift || rule == core.RuleAnalysisIncomplete
+}
+
+func validIgnoreKey(rule, key string) bool {
+	if fileLevelRule(rule) {
+		return key == ""
+	}
+	return key != ""
 }
 
 func adapterRegistry() map[string]core.Profile {
@@ -170,8 +188,8 @@ func runCheck(args []string, stdout, stderr io.Writer) int {
 	}
 	for _, entry := range ignore {
 		rule, key, found := strings.Cut(entry, ":")
-		if !found || key == "" || !knownRule(rule) {
-			fmt.Fprintf(stderr, "envdrift: invalid --ignore %q (want RULE_ID:KEY)\n", entry)
+		if !found || !knownRule(rule) || !validIgnoreKey(rule, key) {
+			fmt.Fprintf(stderr, "envdrift: invalid --ignore %q (want RULE_ID:KEY; empty KEY for file-level findings)\n", entry)
 			return ExitError
 		}
 	}
@@ -263,7 +281,7 @@ func runCheck(args []string, stdout, stderr io.Writer) int {
 		Input: report.Input{
 			Source:       file,
 			DigestSHA256: src.Digest,
-			SizeBytes:    int64(len(src.Data)),
+			SizeBytes:    src.SizeBytes,
 			Encoding:     src.Encoding,
 			LineEnding:   src.LineEnding,
 		},
@@ -284,7 +302,7 @@ func runCheck(args []string, stdout, stderr io.Writer) int {
 	}
 
 	var w io.Writer = stdout
-	if *out != "" {
+	if *out != "" && *out != "-" {
 		if err := writeReportFile(*out, *format, *pretty, r); err != nil {
 			fmt.Fprintf(stderr, "envdrift: %v\n", err)
 			return ExitError

@@ -1,6 +1,7 @@
 package input
 
 import (
+	"math"
 	"os"
 	"path/filepath"
 	"strings"
@@ -76,6 +77,51 @@ func TestLoadRejectsOversizeAsIncomplete(t *testing.T) {
 	}
 	if _, err := Load(p, nil, 100); err != nil {
 		t.Fatalf("limit equal to size should pass: %v", err)
+	}
+}
+
+func TestLoadMaxBytesMaxInt64(t *testing.T) {
+	p := writeTemp(t, "small.env", []byte("A=1\n"))
+	src, err := Load(p, nil, math.MaxInt64)
+	if err != nil {
+		t.Fatalf("file at MaxInt64 limit: %v", err)
+	}
+	if string(src.Data) != "A=1\n" || src.SizeBytes != 4 {
+		t.Fatalf("data = %q size = %d", src.Data, src.SizeBytes)
+	}
+	stdinSrc, err := Load("-", strings.NewReader("B=2\n"), math.MaxInt64)
+	if err != nil {
+		t.Fatalf("stdin at MaxInt64 limit: %v", err)
+	}
+	if string(stdinSrc.Data) != "B=2\n" || stdinSrc.SizeBytes != 4 {
+		t.Fatalf("stdin data = %q size = %d", stdinSrc.Data, stdinSrc.SizeBytes)
+	}
+}
+
+func TestLoadOversizeReportsTrueFileSize(t *testing.T) {
+	p := writeTemp(t, "big.env", []byte(strings.Repeat("x", 103)))
+	src, err := Load(p, nil, 10)
+	if err == nil || !IsIncomplete(err) {
+		t.Fatalf("err = %v, want incomplete", err)
+	}
+	if src.SizeBytes != 103 {
+		t.Fatalf("SizeBytes = %d, want true file size 103", src.SizeBytes)
+	}
+	if len(src.Data) != 11 {
+		t.Fatalf("read %d bytes, want max-bytes+1 = 11", len(src.Data))
+	}
+	if src.Digest != "" {
+		t.Fatalf("digest = %q, want empty for incomplete oversized input", src.Digest)
+	}
+}
+
+func TestLoadOversizeStdinReportsBytesExamined(t *testing.T) {
+	src, err := Load("-", strings.NewReader(strings.Repeat("y", 100)), 10)
+	if err == nil || !IsIncomplete(err) {
+		t.Fatalf("err = %v, want incomplete", err)
+	}
+	if src.SizeBytes != 11 {
+		t.Fatalf("SizeBytes = %d, want bytes examined (max-bytes+1 = 11)", src.SizeBytes)
 	}
 }
 

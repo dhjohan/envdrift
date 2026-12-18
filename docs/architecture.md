@@ -16,9 +16,9 @@ Input bytes ──────┼─ Compose adapter ────┼──> Norm
                   └─ Python adapter ─────┘          ▼
                                             Deterministic comparator
                                                        │
-                                     ┌─────────────────┼─────────────────┐
+                                     ┌─────────────────┬─────────────────┐
                                      ▼                 ▼                 ▼
-                                   Text             JSON/SARIF       Optional HTML
+                                   Text             JSON              SARIF
 ```
 
 1. **Input loading** reads the file/stdin bytes once, validates UTF-8 and the
@@ -30,7 +30,8 @@ Input bytes ──────┼─ Compose adapter ────┼──> Norm
    partial-parse quarantine, compares values exactly, and emits findings in a
    stable order.
 4. **Reporters** render text, JSON (schema v1), or SARIF. stdout carries only
-   the requested report; diagnostics go to stderr.
+   the requested report; text and JSON include sanitized per-profile parser
+   diagnostics, while warnings and execution errors go to stderr.
 
 ## Non-negotiable decisions
 
@@ -55,8 +56,8 @@ internal/cli/        command dispatch, flags, exit codes
 internal/core/       value states, findings, Profile interface, ProfileResult
 internal/input/      input loading (UTF-8/size/line endings), base-env validation
 internal/compare/    deterministic comparator + exit-code evaluation
-internal/report/     text and JSON (schema v1) renderers
-internal/adapters/   per-profile adapters (dockercli, compose; node/python in Phases 3-4)
+internal/report/     text, JSON (schema v1), and SARIF renderers
+internal/adapters/   per-profile adapters (dockercli, compose, nodedotenv, pythondotenv)
 internal/version/    release version constant
 profiles/            pinned profile manifest (embedded) + loader
 oracle/              test-only oracle runners (separate Go module)

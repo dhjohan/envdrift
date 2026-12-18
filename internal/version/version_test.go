@@ -18,6 +18,10 @@ func TestResolve(t *testing.T) {
 		{"empty linker flag falls back to build info", "", "v0.2.0", "0.2.0"},
 		{"empty linker flag without tag", "", "(devel)", Default},
 		{"non-numeric tag is not a module version", Default, "vbanana", Default},
+		{"partial tag is not a module version", Default, "v1.2", Default},
+		{"trailing junk tag is not a module version", Default, "v1.2.3junk", Default},
+		{"leading zero tag is not a module version", Default, "v01.2.3", Default},
+		{"build metadata tag", Default, "v1.2.3+incompatible", "1.2.3+incompatible"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

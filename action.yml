@@ -23,7 +23,7 @@ inputs:
     required: false
     default: ''
   out:
-    description: Optional file to write the report to (atomic). Omit for stdout.
+    description: Optional file to write the report to (atomic). Omit or use - for stdout.
     required: false
     default: ''
   fail-on:
@@ -64,6 +64,10 @@ runs:
         INPUT_VERSION: ${{ inputs.version }}
       run: |
         set -eu
+        if [[ ! "$INPUT_VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]]; then
+          echo "invalid version input: $INPUT_VERSION" >&2
+          exit 1
+        fi
         case "$RUNNER_OS" in
           Linux) platform=linux ;;
           macOS) platform=darwin ;;
@@ -86,12 +90,13 @@ runs:
       shell: bash
       env:
         INPUT_TOKEN: ${{ inputs.token }}
+        INPUT_VERSION: ${{ inputs.version }}
         GH_TOKEN: ${{ github.token }}
         ASSET: ${{ steps.resolve.outputs.asset }}
         WORKDIR: ${{ steps.resolve.outputs.workdir }}
       run: |
         set -eu
-        url="https://github.com/dhjohan/EnvDrift/releases/download/${{ inputs.version }}"
+        url="https://github.com/dhjohan/EnvDrift/releases/download/${INPUT_VERSION}"
         token="${INPUT_TOKEN:-${GH_TOKEN:-}}"
         auth=()
         if [ -n "$token" ]; then auth=(-H "Authorization: Bearer $token"); fi

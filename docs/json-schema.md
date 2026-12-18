@@ -19,8 +19,8 @@ draft 2020-12, `$id` `https://envdrift.dev/schemas/report.schema.v1.json`).
 |---|---|
 | `schemaVersion` | always `1` |
 | `tool` | `{name: "envdrift", version: string}` |
-| `input` | `source` (path or `"-"`), `digestSha256` of the exact bytes (empty when analysis was incomplete before hashing), `sizeBytes`, `encoding` (`utf-8` / `utf-8-bom` / `unknown` for invalid UTF-8), `lineEnding` (`lf` / `crlf` / `cr` / `mixed`) |
-| `options` | effective options: selected `profiles`, `format`, `showValues`, `failOn`, `onlyKey`, `ignore[]`, `baseEnvProvided`, `baseEnvKeyCount` |
+| `input` | `source` (path or `"-"`), `digestSha256` of the exact bytes (empty when analysis was incomplete before hashing), `sizeBytes` (true file size, or bytes read for stdin), `encoding` (`utf-8` / `utf-8-bom` / `unknown` for invalid UTF-8), `lineEnding` (`lf` / `crlf` / `cr` / `mixed`) |
+| `options` | effective options: selected `profiles`, `format`, `showValues`, `failOn`, `onlyKey`, `ignore[]` (`RULE_ID:KEY`; the CLI requires empty `KEY` for file-level rules and non-empty `KEY` for key-level rules; the schema accepts both for compatibility), `baseEnvProvided`, `baseEnvKeyCount` |
 | `profiles` | per-profile outcome: `id`, pinned `release` + `commit`, `accepted`, `keyCount`, sanitized `diagnostic` |
 | `findings` | array of findings (see below) |
 | `summary` | `findingCount`, `ignoredCount`, `byRuleId`, `exitCode` |
@@ -46,8 +46,10 @@ Each finding has:
 (sorted by ID), results for non-ignored findings only, sanitized messages
 (states and value lengths, never values or snippets), and `artifactLocation`
 URIs only (no regions unless a location is proven, which v0.1 does not do).
-`runs[0].properties.exitCode` mirrors the process exit code. Output is
-deterministic and byte-identical across runs.
+Input paths are percent-escaped URI references (Windows drive paths use
+`file:///`); stdin (`-`) results omit `locations`. `runs[0].properties.exitCode`
+mirrors the process exit code. Output is deterministic and byte-identical across
+runs.
 
 ## Determinism and redaction rules
 

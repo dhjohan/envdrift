@@ -49,6 +49,7 @@ try {
     $base    = Join-Path $work "base.json";     [System.IO.File]::WriteAllText($base,    '{"VAR":"base-var"}')
     $bad     = Join-Path $work "bad.env";       [System.IO.File]::WriteAllBytes($bad,     [byte[]]@(65,61,255,10))
     $rej     = Join-Path $work "rej.env";       [System.IO.File]::WriteAllText($rej,     "A B=1`n")
+    $mixed   = Join-Path $work "mixed.env";     [System.IO.File]::WriteAllText($mixed,   "export A=1`n")
     $sec     = Join-Path $work "sec.env";       [System.IO.File]::WriteAllText($sec,     'SECRET=${VAR:-s3cr3t-TOK}' + "`n")
     $secbase = Join-Path $work "secbase.json";  [System.IO.File]::WriteAllText($secbase, '{"VAR":"baseval"}')
 
@@ -71,6 +72,7 @@ try {
     Prove "incomplete analysis exits 3"       3 "ENV_ANALYSIS_INCOMPLETE" "" @("check", $bad, "--format", "json")
     Prove "config error exits 2"              2 ""                 "" @("check", $clean, "--profiles", "docker-cli", "--max-bytes", "0")
     Prove "universal rejection exits 4"        4 ""                 "" @("check", $rej, "--profiles", "docker-cli,compose")
+    Prove "universal rejection text shows diagnostics" 4 "diagnostics:" "" @("check", $rej, "--profiles", "docker-cli,compose")
     Prove "all four profiles compare clean"   0 ""                 "" @("check", $clean, "--profiles", "docker-cli,compose,node-dotenv,python-dotenv")
     Prove "redaction hides secret by default"  1 "string(len="      "s3cr3t-TOK" @("check", $sec, "--base-env", $secbase, "--profiles", "docker-cli,compose")
     Prove "show-values reveals secret"        1 "s3cr3t-TOK"       "" @("check", $sec, "--base-env", $secbase, "--profiles", "docker-cli,compose", "--show-values")
@@ -78,6 +80,9 @@ try {
     Prove "fail-on never exits 0 on drift"    0 "ENV_VALUE_DRIFT"  "" @("check", $drift, "--base-env", $base, "--profiles", "docker-cli,compose", "--fail-on", "never")
     Prove "only-key filters findings"         0 "0 findings"       "" @("check", $drift, "--base-env", $base, "--profiles", "docker-cli,compose", "--only-key", "ZZZ")
     Prove "ignore suppresses a finding"       0 "(ignored)"        "" @("check", $drift, "--base-env", $base, "--profiles", "docker-cli,compose", "--ignore", "ENV_VALUE_DRIFT:A")
+    Prove "ignore suppresses file-level finding with empty key" 0 "ENV_PARSE_ACCEPTANCE_DRIFT (ignored)" "" @("check", $mixed, "--profiles", "docker-cli,compose", "--ignore", "ENV_PARSE_ACCEPTANCE_DRIFT:")
+    Prove "ignore rejects a non-empty key for a file-level rule" 2 "invalid --ignore" "" @("check", $mixed, "--profiles", "docker-cli,compose", "--ignore", "ENV_PARSE_ACCEPTANCE_DRIFT:FOO")
+    Prove "out dash writes report to stdout"  0 '"schemaVersion":1' "" @("check", $clean, "--profiles", "docker-cli,compose", "--format", "json", "--out", "-")
 
     $outReport = Join-Path $work "report.json"
     $oout = & $bin check $clean --out $outReport --format json 2>&1 | Out-String

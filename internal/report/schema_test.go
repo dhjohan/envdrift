@@ -3,6 +3,7 @@ package report
 import (
 	"bytes"
 	"encoding/json"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -46,6 +47,11 @@ func TestJSONOutputValidatesAgainstSchemaV1(t *testing.T) {
 				PerProfile: map[string]core.ProfileKeyState{},
 				Detail:     "input is not valid UTF-8",
 			}}
+			return r
+		}(),
+		"fileLevelIgnore": func() Report {
+			r := sampleReport(false)
+			r.Options.Ignore = []string{core.RuleParseAcceptanceDrift + ":"}
 			return r
 		}(),
 	}
@@ -135,5 +141,61 @@ func TestSARIFOmitsIgnoredFindings(t *testing.T) {
 	}
 	if len(log.Runs[0].Results) != 0 {
 		t.Fatalf("ignored findings must not appear in SARIF results: %s", out.String())
+	}
+}
+
+func TestSARIFArtifactURIs(t *testing.T) {
+	cases := map[string]string{
+		"-":                "",
+		"":                 "",
+		"fixture.env":      "fixture.env",
+		"dir/a b#c?.env":   "dir/a%20b%23c%3F.env",
+		"C:/envs/a b.env":  "file:///C:/envs/a%20b.env",
+		"C:drive-relative": "./C:drive-relative",
+		"//server/share/a": "file://server/share/a",
+		"foo:bar.env":      "./foo:bar.env",
+		"file:name.env":    "./file:name.env",
+		"a/b:c.env":        "a/b:c.env",
+		"/tmp/a:b.env":     "/tmp/a:b.env",
+	}
+	for source, want := range cases {
+		if got := sarifURI(source); got != want {
+			t.Errorf("sarifURI(%q) = %q, want %q", source, got, want)
+		}
+	}
+}
+
+func TestSARIFColonPathsAreRelativeReferences(t *testing.T) {
+	for _, source := range []string{"foo:bar.env", "C:foo.env", "file:name.env"} {
+		u, err := url.Parse(sarifURI(source))
+		if err != nil {
+			t.Fatalf("sarifURI(%q) is not a valid URI reference: %v", source, err)
+		}
+		if u.Scheme != "" {
+			t.Errorf("sarifURI(%q) = %q parses with scheme %q, want a relative reference", source, sarifURI(source), u.Scheme)
+		}
+	}
+}
+
+func TestSARIFStdinOmitsLocations(t *testing.T) {
+	r := sampleReport(false)
+	r.Input.Source = "-"
+	var out bytes.Buffer
+	if err := SARIF(&out, r, false); err != nil {
+		t.Fatal(err)
+	}
+	var log struct {
+		Runs []struct {
+			Results []map[string]json.RawMessage `json:"results"`
+		} `json:"runs"`
+	}
+	if err := json.Unmarshal(out.Bytes(), &log); err != nil {
+		t.Fatal(err)
+	}
+	if len(log.Runs[0].Results) != 1 {
+		t.Fatalf("results = %d, want 1", len(log.Runs[0].Results))
+	}
+	if _, ok := log.Runs[0].Results[0]["locations"]; ok {
+		t.Fatalf("stdin SARIF result must omit locations: %s", out.String())
 	}
 }

@@ -44,21 +44,27 @@ func (Adapter) Run(data []byte, baseEnv map[string]string) core.ProfileResult {
 		}
 	}
 
+	return core.ProfileResult{
+		Profile:  profileID,
+		Accepted: true,
+		Values:   decodeLines(lines),
+	}
+}
+
+func decodeLines(lines []string) map[string]core.Value {
 	values := make(map[string]core.Value, len(lines))
 	for _, line := range lines {
-		key, value, _ := strings.Cut(line, "=")
+		key, value, ok := strings.Cut(line, "=")
+		if !ok {
+			continue
+		}
 		state := core.StateString
 		if value == "" {
 			state = core.StateEmpty
 		}
 		values[key] = core.Value{State: state, Value: value}
 	}
-
-	return core.ProfileResult{
-		Profile:  profileID,
-		Accepted: true,
-		Values:   values,
-	}
+	return values
 }
 
 func sanitizeDiagnostic(msg string) string {
