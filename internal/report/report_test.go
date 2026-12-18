@@ -142,3 +142,28 @@ func TestTextDeterministic(t *testing.T) {
 		t.Fatalf("text output not deterministic")
 	}
 }
+
+func TestTextIncludesSanitizedDiagnostics(t *testing.T) {
+	r := sampleReport(false)
+	r.Findings = nil
+	r.Results = []core.ProfileResult{
+		{Profile: "node-dotenv", Accepted: true, Values: map[string]core.Value{}},
+		{Profile: "docker-cli", Accepted: false, Diagnostic: "bad\tline\nsecret \x1b[31m", Values: map[string]core.Value{}},
+	}
+	r.ExitCode = 4
+	var out bytes.Buffer
+	if err := Text(&out, r); err != nil {
+		t.Fatal(err)
+	}
+	got := out.String()
+	want := "diagnostics:\n  docker-cli: bad\\tline\\x0asecret \\x1b[31m\n"
+	if !strings.Contains(got, want) {
+		t.Fatalf("text diagnostics = %q, want %q", got, want)
+	}
+	if strings.Contains(got, "\x1b") || strings.Contains(got, "\nsecret") {
+		t.Fatalf("text diagnostics contain raw control characters: %q", got)
+	}
+	if !strings.HasSuffix(got, "0 findings (0 ignored), exit 4\n") {
+		t.Fatalf("diagnostics must precede summary: %q", got)
+	}
+}

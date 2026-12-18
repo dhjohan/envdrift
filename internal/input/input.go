@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"os"
 	"strings"
 	"unicode/utf8"
@@ -53,24 +54,35 @@ const (
 type Source struct {
 	Data       []byte
 	Digest     string
+	SizeBytes  int64
 	Encoding   string
 	LineEnding string
+}
+
+func readLimit(maxBytes int64) int64 {
+	if maxBytes == math.MaxInt64 {
+		return maxBytes
+	}
+	return maxBytes + 1
 }
 
 func Load(path string, stdin io.Reader, maxBytes int64) (Source, error) {
 	if maxBytes <= 0 {
 		maxBytes = DefaultMaxBytes
 	}
+	limit := readLimit(maxBytes)
 	var data []byte
+	var size int64
 	if path == "-" {
 		if stdin == nil {
 			stdin = os.Stdin
 		}
-		b, err := io.ReadAll(io.LimitReader(stdin, maxBytes+1))
+		b, err := io.ReadAll(io.LimitReader(stdin, limit))
 		if err != nil {
 			return Source{}, ioError("read stdin: %v", err)
 		}
 		data = b
+		size = int64(len(b))
 	} else {
 		st, err := os.Stat(path)
 		if err != nil {
@@ -79,18 +91,19 @@ func Load(path string, stdin io.Reader, maxBytes int64) (Source, error) {
 		if !st.Mode().IsRegular() {
 			return Source{}, ioError("input %s is not a regular file", path)
 		}
+		size = st.Size()
 		f, err := os.Open(path)
 		if err != nil {
 			return Source{}, ioError("open %s: %v", path, err)
 		}
 		defer f.Close()
-		b, err := io.ReadAll(io.LimitReader(f, maxBytes+1))
+		b, err := io.ReadAll(io.LimitReader(f, limit))
 		if err != nil {
 			return Source{}, ioError("read %s: %v", path, err)
 		}
 		data = b
 	}
-	src := Source{Data: data}
+	src := Source{Data: data, SizeBytes: size}
 	if bytes.HasPrefix(data, []byte{0xEF, 0xBB, 0xBF}) {
 		src.Encoding = "utf-8-bom"
 	} else {

@@ -26,14 +26,26 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set +e
+          rm -f "$RUNNER_TEMP/pin-drift.md"
           python3 scripts/pin_freshness.py --out "$RUNNER_TEMP/pin-drift.md"
           code=$?
           set -e
-          if [ "$code" -eq 1 ]; then
-            echo "drift=yes" >> "$GITHUB_OUTPUT"
-          else
-            echo "drift=no" >> "$GITHUB_OUTPUT"
-          fi
+          case "$code" in
+            0)
+              echo "drift=no" >> "$GITHUB_OUTPUT"
+              ;;
+            1)
+              if [ ! -f "$RUNNER_TEMP/pin-drift.md" ]; then
+                echo "::error::pin-freshness exited 1 without writing the issue body" >&2
+                exit 1
+              fi
+              echo "drift=yes" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "::error::pin-freshness failed (exit $code)" >&2
+              exit 1
+              ;;
+          esac
       - name: open or update the pin-drift issue
         if: steps.check.outputs.drift == 'yes' && github.event_name == 'schedule'
         env:

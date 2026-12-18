@@ -3,17 +3,17 @@
 EnvDrift is licensed under the MIT License (see [LICENSE](LICENSE)).
 It incorporates the third-party software below. Licenses were read from the
 `LICENSE` file shipped inside each dependency at the pinned version; the list
-reflects what the published release actually contains.
+reflects the dependency set recorded in `go.mod` at the v0.1.5 tag.
 
 ## Modules linked into the release binary
 
-Verified with `go version -m` against the published v0.1.2 artifact.
+Dependency set recorded in `go.mod` at the v0.1.5 tag.
 
 | Module | Version | License | Used for |
 |---|---|---|---|
 | github.com/compose-spec/compose-go/v2 | v2.17.0 | Apache-2.0 | `compose` profile (upstream `dotenv` parser) |
 | github.com/docker/cli | v29.10.1+incompatible | Apache-2.0 | `docker-cli` profile (upstream `pkg/kvfile`) |
-| github.com/sirupsen/logrus | v1.10.1 | MIT | structured logging inside docker/cli adapter |
+| github.com/sirupsen/logrus | v1.10.2 | MIT | structured logging inside docker/cli adapter |
 | golang.org/x/sys | v0.44.0 | BSD-3-Clause | platform support for logrus |
 
 ## Other module dependencies used by tests and tooling

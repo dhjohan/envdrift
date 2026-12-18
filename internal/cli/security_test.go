@@ -55,6 +55,16 @@ func TestSecretBearingParserErrorRedacted(t *testing.T) {
 	if !strings.Contains(out, "<redacted>") {
 		t.Fatalf("expected redacted diagnostic: %s", out)
 	}
+	codeText, outText, _ := run(t, "check", p, "--profiles", "compose")
+	if codeText != ExitAllRejected {
+		t.Fatalf("text exit = %d, want 4", codeText)
+	}
+	if strings.Contains(outText, "s3cr3t-token") {
+		t.Fatalf("text diagnostic leaked a secret: %s", outText)
+	}
+	if !strings.Contains(outText, "<redacted>") {
+		t.Fatalf("expected redacted text diagnostic: %s", outText)
+	}
 }
 
 func TestHTMLInjectionNotEmittedByDefault(t *testing.T) {

@@ -242,21 +242,30 @@ func matchSeparator(s []rune, i int) (int, bool) {
 
 func matchQuoted(s []rune, sepEnd, quoteStart int) (rawStart, rawEnd, matchEnd int, ok bool) {
 	quote := s[quoteStart]
-	closeIdx := -1
+	stopIdx := -1
 	for j := quoteStart + 1; j < len(s); j++ {
 		if s[j] == quote && s[j-1] != '\\' {
-			closeIdx = j
+			stopIdx = j
 			break
 		}
 	}
-	if closeIdx == -1 {
-		return 0, 0, 0, false
+	if stopIdx != -1 {
+		if me, tok := trailing(s, stopIdx+1); tok {
+			return sepEnd, stopIdx + 1, me, true
+		}
 	}
-	me, ok := trailing(s, closeIdx+1)
-	if !ok {
-		return 0, 0, 0, false
+	limit := stopIdx
+	if limit == -1 {
+		limit = len(s)
 	}
-	return sepEnd, closeIdx + 1, me, true
+	for j := limit - 1; j > quoteStart; j-- {
+		if s[j] == quote && s[j-1] == '\\' {
+			if me, tok := trailing(s, j+1); tok {
+				return sepEnd, j + 1, me, true
+			}
+		}
+	}
+	return 0, 0, 0, false
 }
 
 func matchUnquoted(s []rune, sepEnd int, key string) (end int, keyOut string, raw []rune, ok bool) {

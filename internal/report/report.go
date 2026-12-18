@@ -236,6 +236,19 @@ func Text(w io.Writer, r Report) error {
 			fmt.Fprintf(&b, "  %s\n", sanitizeText(f.Detail))
 		}
 	}
+	diags := make([]core.ProfileResult, 0, len(r.Results))
+	for _, res := range r.Results {
+		if res.Diagnostic != "" {
+			diags = append(diags, res)
+		}
+	}
+	sort.Slice(diags, func(i, j int) bool { return diags[i].Profile < diags[j].Profile })
+	if len(diags) > 0 {
+		b.WriteString("diagnostics:\n")
+		for _, res := range diags {
+			fmt.Fprintf(&b, "  %s: %s\n", sanitizeText(res.Profile), sanitizeText(res.Diagnostic))
+		}
+	}
 	count, ignored := 0, 0
 	for _, f := range r.Findings {
 		if f.Ignored {

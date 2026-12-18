@@ -34,8 +34,9 @@
 ## Output hygiene
 
 - **Stream separation:** stdout contains only the requested report (text, JSON,
-  or SARIF). Warnings and diagnostics go to stderr. `--out FILE` leaves stdout
-  empty.
+  or SARIF); text and JSON reports include sanitized per-profile parser
+  diagnostics. Warnings and execution errors go to stderr. `--out FILE` leaves
+  stdout empty; `--out -` writes the report to stdout.
 - Report files are written atomically with restrictive permissions where the
   platform supports it.
 - SARIF output contains findings and exact regions only when proven, and never
@@ -52,5 +53,7 @@ synthetic fixture.
 
 - Upstream profiles are pinned to exact releases and commits
   (`profiles/manifest.json`); certification upgrades are explicit and reviewed.
-- Releases ship checksums, licenses, provenance, and third-party notices.
+- Releases are built from tagged source and publish SHA-256 checksums, the
+  license, and third-party notices. Artifact provenance attestations are not
+  yet published.
 - CI uses only standard free public runners and no container registry.

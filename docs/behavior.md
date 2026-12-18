@@ -24,6 +24,8 @@ to values.
 - A **rejected or partial** parse contributes only acceptance and diagnostic
   information. Partial maps are quarantined: they must not generate
   missing-key or value-drift findings.
+- Rejected or incomplete profiles include a sanitized diagnostic in text and
+  JSON reports; diagnostics never contain raw values or source snippets.
 - Mixed reader acceptance produces `ENV_PARSE_ACCEPTANCE_DRIFT`.
 - Different error wording alone is **not** drift.
 - Universal rejection (every selected reader rejects the input) is invalid
@@ -61,6 +63,8 @@ These IDs are part of the machine-output compatibility contract:
 - Invalid or uncertified encodings produce incomplete analysis (exit `3`), never
   a compatibility pass.
 - Default input limit: **1 MiB**, explicitly overridable by the user.
+- Reports record the true byte size of regular-file input; for stdin they record
+  bytes read (at most `max-bytes + 1` when oversized).
 - Never truncate input or findings to produce a verdict.
 - Reject directories, FIFOs, devices, and implicit recursive discovery.
 
@@ -87,7 +91,9 @@ These IDs are part of the machine-output compatibility contract:
 ## Filtering contract
 
 - `--only-key KEY` narrows reported findings to one key.
-- `--ignore RULE_ID:KEY` suppresses one intentional finding.
+- `--ignore RULE_ID:KEY` suppresses one intentional finding. `KEY` is empty for
+  file-level findings (for example `ENV_PARSE_ACCEPTANCE_DRIFT:`); a non-empty
+  key is rejected for those rules, and key-level rules require a non-empty key.
 - Both operate **after complete parsing and expansion**. Neither changes the
   input, the base environment, or interpolation dependencies.
 - Suppressions cannot hide execution errors, incomplete analysis, or universal
@@ -100,6 +106,14 @@ These IDs are part of the machine-output compatibility contract:
 - `--show-values` emits JSON-escaped values and prints a warning to stderr.
 - Terminal control characters and upstream error messages are sanitized before
   output.
+
+## Output contract
+
+- Reports go to stdout by default. `--out FILE` writes the report atomically
+  and leaves stdout empty; `--out -` writes the report to stdout.
+- stdout contains only the requested report. Text and JSON reports include
+  sanitized per-profile parser diagnostics. Warnings and execution errors go to
+  stderr.
 
 ## Determinism
 

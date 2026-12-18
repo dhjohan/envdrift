@@ -123,6 +123,35 @@ func TestCheckUniversalRejection(t *testing.T) {
 	}
 }
 
+func TestCheckUniversalRejectionTextShowsDiagnostics(t *testing.T) {
+	p := tempFixture(t, "A B=1\n")
+	code, out, _ := run(t, "check", p, "--profiles", "docker-cli,compose")
+	if code != ExitAllRejected {
+		t.Fatalf("exit = %d, want %d", code, ExitAllRejected)
+	}
+	if !strings.Contains(out, "diagnostics:\n  compose: ") || !strings.Contains(out, "\n  docker-cli: ") {
+		t.Fatalf("universal rejection text missing per-profile diagnostics: %q", out)
+	}
+	if !strings.HasSuffix(out, "0 findings (0 ignored), exit 4\n") {
+		t.Fatalf("universal rejection text summary unexpected: %q", out)
+	}
+}
+
+func TestCheckIncompleteTextShowsDiagnostics(t *testing.T) {
+	p := tempFixture(t, "A=\xff\n")
+	code, out, _ := run(t, "check", p, "--profiles", "docker-cli,compose")
+	if code != ExitIncomplete {
+		t.Fatalf("exit = %d, want %d", code, ExitIncomplete)
+	}
+	if !strings.Contains(out, "diagnostics:\n  compose: analysis not performed: ") ||
+		!strings.Contains(out, "\n  docker-cli: analysis not performed: ") {
+		t.Fatalf("incomplete text missing per-profile diagnostics: %q", out)
+	}
+	if !strings.Contains(out, "1 findings (0 ignored), exit 3\n") {
+		t.Fatalf("incomplete text summary unexpected: %q", out)
+	}
+}
+
 func TestNodeProfileEndToEnd(t *testing.T) {
 	p := tempFixture(t, "A=1\n")
 	code, out, _ := run(t, "check", p, "--profiles", "node-dotenv")
@@ -223,6 +252,51 @@ func TestCheckOutLeavesStdoutEmpty(t *testing.T) {
 	}
 }
 
+func TestCheckOutDashWritesStdout(t *testing.T) {
+	p := tempFixture(t, "A=1\n")
+	code, stdout, _ := run(t, "check", p, "--profiles", "docker-cli,compose", "--format", "json", "--out", "-")
+	if code != ExitOK {
+		t.Fatalf("exit = %d", code)
+	}
+	if !strings.Contains(stdout, `"schemaVersion":1`) {
+		t.Fatalf("stdout = %q, want JSON report", stdout)
+	}
+}
+
+func TestOversizedReportUsesTrueFileSize(t *testing.T) {
+	p := tempFixture(t, strings.Repeat("x", 25)+"\n")
+	code, out, _ := run(t, "check", p, "--profiles", "docker-cli,compose", "--max-bytes", "10", "--format", "json")
+	if code != ExitIncomplete {
+		t.Fatalf("exit = %d, want %d; out=%s", code, ExitIncomplete, out)
+	}
+	var parsed struct {
+		Input struct {
+			SizeBytes    int64  `json:"sizeBytes"`
+			DigestSHA256 string `json:"digestSha256"`
+		} `json:"input"`
+	}
+	if err := json.Unmarshal([]byte(out), &parsed); err != nil {
+		t.Fatalf("invalid JSON: %v\n%s", err, out)
+	}
+	if parsed.Input.SizeBytes != 26 {
+		t.Fatalf("sizeBytes = %d, want true file size 26", parsed.Input.SizeBytes)
+	}
+	if parsed.Input.DigestSHA256 != "" {
+		t.Fatalf("digestSha256 = %q, want empty for incomplete oversized input", parsed.Input.DigestSHA256)
+	}
+}
+
+func TestCheckMaxBytesMaxInt64ReadsInput(t *testing.T) {
+	p := tempFixture(t, "A=1\n")
+	code, out, _ := run(t, "check", p, "--profiles", "docker-cli,compose", "--max-bytes", "9223372036854775807", "--format", "json")
+	if code != ExitOK {
+		t.Fatalf("exit = %d, want %d; out=%s", code, ExitOK, out)
+	}
+	if !strings.Contains(out, `"sizeBytes":4`) {
+		t.Fatalf("report did not record full 4-byte input at MaxInt64: %s", out)
+	}
+}
+
 func TestIncompletePrecedenceOverDrift(t *testing.T) {
 	p := tempFixture(t, "A=\xff\n")
 	code, out, _ := run(t, "check", p, "--format", "json")
@@ -274,13 +348,37 @@ func TestOnlyKeyFiltersFindings(t *testing.T) {
 
 func TestInvalidIgnoreRejected(t *testing.T) {
 	p := tempFixture(t, "A=1\n")
-	code, _, _ := run(t, "check", p, "--profiles", "docker-cli,compose", "--ignore", "bogus")
-	if code != ExitError {
-		t.Fatalf("exit = %d, want 2", code)
+	cases := []string{
+		"bogus",
+		"ENV_VALUE_DRIFT:",
+		"ENV_PARSE_ACCEPTANCE_DRIFT:FOO",
+		"ENV_ANALYSIS_INCOMPLETE:FOO",
 	}
-	code2, _, _ := run(t, "check", p, "--profiles", "docker-cli,compose", "--ignore", "ENV_VALUE_DRIFT:")
-	if code2 != ExitError {
-		t.Fatalf("empty ignore key: exit = %d, want 2", code2)
+	for _, entry := range cases {
+		code, _, _ := run(t, "check", p, "--profiles", "docker-cli,compose", "--ignore", entry)
+		if code != ExitError {
+			t.Fatalf("--ignore %q: exit = %d, want 2", entry, code)
+		}
+	}
+}
+
+func TestIgnoreFileLevelFindingWithEmptyKey(t *testing.T) {
+	p := tempFixture(t, "export A=1\n")
+	code, out, _ := run(t, "check", p, "--profiles", "docker-cli,compose", "--ignore", "ENV_PARSE_ACCEPTANCE_DRIFT:")
+	if code != ExitOK {
+		t.Fatalf("exit = %d, want 0; out=%s", code, out)
+	}
+	if !strings.Contains(out, "ENV_PARSE_ACCEPTANCE_DRIFT (ignored)") {
+		t.Fatalf("file-level finding was not ignored: %s", out)
+	}
+}
+
+func TestShortCommitHandlesShortValue(t *testing.T) {
+	if got := shortCommit("abc"); got != "abc" {
+		t.Fatalf("shortCommit(abc) = %q", got)
+	}
+	if got := shortCommit("0123456789abcdef"); got != "0123456789ab" {
+		t.Fatalf("shortCommit(long) = %q", got)
 	}
 }
 

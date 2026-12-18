@@ -4,7 +4,10 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"net/url"
+	"path/filepath"
 	"sort"
+	"strings"
 
 	"github.com/dhjohan/EnvDrift/internal/core"
 )
@@ -114,21 +117,54 @@ func sarifRules() []sarifRule {
 	return rules
 }
 
+func sarifURI(source string) string {
+	if source == "" || source == "-" {
+		return ""
+	}
+	p := filepath.ToSlash(source)
+	if len(p) >= 3 && p[1] == ':' && p[2] == '/' && isASCIILetter(p[0]) {
+		return "file://" + (&url.URL{Path: "/" + p}).EscapedPath()
+	}
+	if strings.HasPrefix(p, "//") {
+		return "file:" + (&url.URL{Path: p}).EscapedPath()
+	}
+	if strings.Contains(firstSegment(p), ":") {
+		p = "./" + p
+	}
+	return (&url.URL{Path: p}).EscapedPath()
+}
+
+func firstSegment(p string) string {
+	if i := strings.IndexByte(p, '/'); i >= 0 {
+		return p[:i]
+	}
+	return p
+}
+
+func isASCIILetter(r byte) bool {
+	return (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z')
+}
+
 func SARIF(w io.Writer, r Report, pretty bool) error {
 	results := make([]sarifResult, 0, len(r.Findings))
+	uri := sarifURI(r.Input.Source)
 	for _, f := range r.Findings {
 		if f.Ignored {
 			continue
 		}
-		results = append(results, sarifResult{
-			RuleID:  f.RuleID,
-			Level:   "error",
-			Message: sarifText{Text: sarifMessage(r, f)},
-			Locations: []sarifLocation{{
+		var locations []sarifLocation
+		if uri != "" {
+			locations = []sarifLocation{{
 				PhysicalLocation: sarifPhysicalLocation{
-					ArtifactLocation: sarifArtifactLocation{URI: r.Input.Source},
+					ArtifactLocation: sarifArtifactLocation{URI: uri},
 				},
-			}},
+			}}
+		}
+		results = append(results, sarifResult{
+			RuleID:    f.RuleID,
+			Level:     "error",
+			Message:   sarifText{Text: sarifMessage(r, f)},
+			Locations: locations,
 		})
 	}
 	log := sarifLog{

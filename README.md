@@ -13,7 +13,7 @@ EnvDrift compares how four pinned dotenv implementations parse the same file, ex
 
 Docker CLI `--env-file`, Compose, Node's `dotenv`, and Python's `python-dotenv` parse the same `.env` file differently — quoting, `$VAR` interpolation, escapes, and what counts as an error all vary — and that drift usually surfaces at deploy time. EnvDrift runs one file through all four implementations (each differential-certified against its pinned upstream oracle: [oracle/README.md](oracle/README.md)) and reports exactly where they diverge.
 
-The binary is pure Go and hermetic — no Node/Python at runtime, no network, no telemetry, no shell execution. `envdrift check` produces deterministic output in three formats — text, JSON (schema v1), and SARIF 2.1.0 — with redaction on by default, diagnostics on stderr, and atomic `--out` writes.
+The binary is pure Go and hermetic — no Node/Python at runtime, no network, no telemetry, no shell execution. `envdrift check` produces deterministic output in three formats — text, JSON (schema v1), and SARIF 2.1.0 — with redaction on by default, sanitized parser diagnostics in text/JSON reports, warnings/errors on stderr, and atomic `--out` writes (`--out -` for stdout).
 
 ## Quick start
 
@@ -161,10 +161,10 @@ Reports are redacted by default — **states and value lengths only**, never raw
 |---|---|
 | `--profiles a,b,c` | which profiles to compare (default: all four) |
 | `--format text\|json\|sarif` | output format (default `text`) |
-| `--out FILE` | write the report to `FILE` (atomic) instead of stdout |
+| `--out FILE` | write the report to `FILE` atomically instead of stdout (`-` means stdout) |
 | `--base-env FILE` | JSON object of string values used as the base environment |
 | `--only-key KEY` | report findings for one key only |
-| `--ignore RULE_ID:KEY` | suppress one intentional finding (repeatable) |
+| `--ignore RULE_ID:KEY` | suppress one intentional finding (repeatable; leave `KEY` empty for file-level findings, which reject a non-empty key) |
 | `--show-values` | include concrete values (redaction off) |
 | `--fail-on drift\|never` | exit `1` on drift, or never (default `drift`) |
 | `--pretty` | pretty-print JSON/SARIF |
